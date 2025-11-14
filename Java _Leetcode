@@ -1,0 +1,162 @@
+Java Programming - Leetcode 
+
+1342. Number of Steps to Reduce a Number to Zero
+Solution:
+class Solution {
+    public int numberOfSteps(int num) {
+        int count = 0;
+        while(num!=0){
+            if(num%2==0){
+                num /= 2;
+                count++;
+            }
+            else{
+                num--;
+                count++;
+            }
+        }
+        return count;
+    }
+}
+
+70. Climbing Stairs
+Solution: 
+class Solution {
+    public int climbStairs(int n) {
+        if(n==0 || n==1) return 1;
+        int first = 1;
+        int second = 1;
+        int third = 0;
+        for(int i=2;i<=n;i++){
+            third = first+second;
+            first = second;
+            second = third;
+        }
+        return third;
+    }
+}
+
+2119. A Number After a Double Reversal
+Solution:
+class Solution {
+    public boolean isSameAfterReversals(int num) {
+        int rev1 = reversal(num);
+        int rev2 = reversal(rev1);
+        if(num == rev2) return true;
+        else return false;
+    }
+
+    public int reversal(int n){
+        int rev=0;
+        while(n!=0){
+            int rem = n%10;
+            rev = rev*10 + rem;
+            n /= 10;
+        }
+        return rev;
+    }
+}
+
+1281. Subtract the Product and Sum of Digits of an Integer
+Solution:
+class Solution {
+    public int subtractProductAndSum(int n) {
+        return prod(n) - sum(n);
+        
+    }
+    public int sum(int num){
+        int add = 0;
+        while(num!=0){
+            add += num%10;
+            num /= 10;
+        }
+        return add;
+    }
+    public int prod(int num){
+        int mul = 1;
+        while(num!=0){
+            mul *= (num%10);
+            num /= 10;
+        }
+        return mul;
+    }
+}
+
+27. Remove Element
+Solution:
+class Solution {
+    public int removeElement(int[] nums, int val) {
+        int i = 0, n = nums.length;
+        while(i<n){
+            if(nums[i]==val){
+                nums[i] = nums[n-1];
+                n--;
+            }
+            else i++;
+        }
+        return n;
+    }
+}
+
+
+485. Max Consecutive Ones
+Solution:
+class Solution {
+    public int findMaxConsecutiveOnes(int[] nums) {
+        int count = 0, max = 0;
+        for(int i : nums){
+            if(i==1){
+                count++;
+                if(count>max) max=count;
+            }
+            else count=0;
+        }
+        return max;
+    }
+}
+
+1822. Sign of the Product of an Array
+Solution:
+class Solution {
+    public int arraySign(int[] nums) {
+        int prod = 1;
+        for(int i : nums){
+            if(i==0) return 0;
+            if(i<0) prod = -prod;
+        } 
+        return prod;
+    }
+}
+
+263. Ugly Number
+Solutions:
+class Solution {
+    public boolean isUgly(int n) {
+        if(n<0) return false;
+        if(n==1) return true;
+        int[] factors = {2,3,5};
+        for(int f:factors){
+            while(n%f==0 && n!=0){
+                n /= f;
+            }
+        }
+        return n==1;
+    }
+}
+
+1137. N-th Tribonacci Number
+Solution:
+class Solution {
+    public int tribonacci(int n) {
+        if(n==0) return 0;
+        if(n==1 || n==2) return 1;
+        int a=0, b=1, c=1, d=0;
+        for(int i=3; i<=n; i++){
+            d=a+b+c;
+            a=b;
+            b=c;
+            c=d;
+        }
+        return c;
+    }
+}
